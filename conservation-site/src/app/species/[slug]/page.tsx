@@ -22,7 +22,7 @@ export default async function SpeciesDetailPage({
   return (
     <main className="p-8">
       <h1 className="text-3xl font-bold">{species.commonName}</h1>
-      <p className="mt-1 text-sm italic text-gray-500">
+      <p className="mt-1 text-sm italic text-ink/7">
         {species.scientificName}
       </p>
       <p className="mt-4 font-medium">Status: {species.status}</p>
@@ -30,7 +30,7 @@ export default async function SpeciesDetailPage({
       <section className="mt-8">
   <h2 className="text-xl font-semibold">Population</h2>
   {species.populationRecords.length === 0 ? (
-    <p className="mt-2 text-gray-500">No population data yet.</p>
+    <p className="mt-2 text-ink/7">No population data yet.</p>
   ) : (
     <>
     {species.populationRecords.length > 1 && (
@@ -87,12 +87,12 @@ export default async function SpeciesDetailPage({
 </Link>
               <p>{org.description}</p>
               {org.donateUrl && (
-                <a href={org.donateUrl} className="mr-4 text-green-700 underline">
+                <a href={org.donateUrl} className="mr-4 text-fern underline">
                   Donate
                 </a>
               )}
               {org.volunteerUrl && (
-                <a href={org.volunteerUrl} className="text-green-700 underline">
+                <a href={org.volunteerUrl} className="text-fern underline">
                   Volunteer
                 </a>
               )}
@@ -103,7 +103,7 @@ export default async function SpeciesDetailPage({
       <section className="mt-8">
   <h2 className="text-xl font-semibold">Related articles</h2>
   {species.articles.length === 0 ? (
-    <p className="mt-2 text-gray-500">No articles yet.</p>
+    <p className="mt-2 text-ink/7">No articles yet.</p>
   ) : (
     <ul className="mt-2 space-y-2">
       {species.articles.map((article) => (

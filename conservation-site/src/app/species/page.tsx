@@ -16,7 +16,7 @@ export default async function SpeciesPage() {
     {species.commonName}
   </Link>
 </h2>
-            <p className="text-sm italic text-gray-500">
+            <p className="text-sm italic text-ink/70">
               {species.scientificName} · {species.status}
             </p>
             <p className="mt-1">{species.summary}</p>

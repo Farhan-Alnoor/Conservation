@@ -38,6 +38,8 @@ model Species {
   populationRecords PopulationRecord[]
   articles Article[]
   createdAt DateTime @default(now())
+    imageId Int?
+  image   Image? @relation(fields: [imageId], references: [id], onDelete: SetNull)
 }
 
 
@@ -91,5 +93,23 @@ model Article {
   publishedAt DateTime
   sourceName  String?
   sourceUrl   String?
+  sourceimg   String?
   species     Species[]
+  imageId Int?
+  image   Image? @relation(fields: [imageId], references: [id], onDelete: SetNull)
+}
+
+
+
+
+model Image {
+  id         Int       @id @default(autoincrement())
+  url        String
+  alt        String
+  creator    String
+  license    String
+  licenseUrl String?
+  sourceUrl  String?
+  species    Species[]
+  articles   Article[]
 }

@@ -15,14 +15,14 @@ export default function ArticleList({
   articles: ArticleListItem[];
 }) {
   if (articles.length === 0) {
-    return <p className="mt-8 text-gray-500">Nothing here yet.</p>;
+    return <p className="mt-8 text-ink/70">Nothing here yet.</p>;
   }
 
   return (
     <ul className="mt-8 space-y-8">
       {articles.map((article) => (
         <li key={article.id}>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-ink/70">
             {article.publishedAt.toLocaleDateString("en-GB", {
               dateStyle: "long",
             })}
@@ -38,7 +38,7 @@ export default function ArticleList({
               <Link
                 key={s.slug}
                 href={`/species/${s.slug}`}
-                className="mr-3 text-green-700 underline"
+                className="mr-3 text-fern underline"
               >
                 {s.commonName}
               </Link>

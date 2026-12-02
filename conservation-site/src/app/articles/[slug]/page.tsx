@@ -21,11 +21,11 @@ export default async function ArticlePage({
   return (
     <main className="mx-auto max-w-3xl px-8 py-12">
       {article.type === "SUCCESS_STORY" && (
-  <p className="mb-2 inline-block rounded bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">
+  <p className="mb-2 inline-block rounded bg-moss px-2 py-0.5 text-xs font-medium text-fern">
     Success story
   </p>
 )}
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-ink/70">
         {article.publishedAt.toLocaleDateString("en-GB", { dateStyle: "long" })}
       </p>
       <h1 className="mt-1 text-3xl font-bold">{article.title}</h1>
@@ -58,7 +58,7 @@ export default async function ArticlePage({
               <Link href={`/species/${s.slug}`} className="underline">
                 {s.commonName}
               </Link>{" "}
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-ink/70">
                 ({s.status.replace(/_/g, " ").toLowerCase()})
               </span>
             </li>

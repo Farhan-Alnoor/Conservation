@@ -10,7 +10,7 @@ export default async function OrganizationsPage() {
   return (
     <main className="mx-auto max-w-5xl px-8 py-12">
       <h1 className="text-3xl font-bold">Organizations</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-ink/80">
         The groups working on the ground to protect threatened species.
       </p>
 
@@ -22,7 +22,7 @@ export default async function OrganizationsPage() {
                 {org.name}
               </Link>
             </h2>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-ink/70">
               Works on {org._count.species} species
             </p>
             <p className="mt-1 max-w-prose">{org.description}</p>

@@ -1,46 +1,102 @@
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import Hero from "@/components/Hero";
+import Reveal from "@/components/Reveal";
+import FeatureCard from "@/components/FeatureCard";
+import CreditedImage from "@/components/CreditedImage";
+const features = [
+  {
+    href: "/species",
+    title: "Species",
+    description: "Meet the animals at risk and see how their numbers are changing.",
+    imageSrc: "/images/species.jpg",
+  },
+  {
+    href: "/organizations",
+    title: "Organizations",
+    description: "Find the groups protecting them and ways to support their work.",
+    imageSrc: "/images/organizations.jpg",
+  },
+  {
+    href: "/threats",
+    title: "Threats",
+    description: "Understand what is pushing wildlife toward extinction.",
+    imageSrc: "/images/threats.jpg",
+  },
+];
 export default async function Home() {
-  const [speciesCount, organizationCount, threatCount, atRisk] =
-    await Promise.all([
-      prisma.species.count(),
-      prisma.organization.count(),
-      prisma.threat.count(),
-      prisma.species.findMany({
-        where: { status: { in: ["CRITICALLY_ENDANGERED", "ENDANGERED"] } },
-        orderBy: { createdAt: "desc" },
-        take: 3,
-      }),
-    ]);
+  const atRisk = await prisma.species.findMany({
+  where: { status: { in: ["CRITICALLY_ENDANGERED", "ENDANGERED"] } },
+  orderBy: { createdAt: "desc" },
+  take: 3,
+});
 
-  const stats = [
-    { label: "Species", value: speciesCount },
-    { label: "Organizations", value: organizationCount },
-    { label: "Threats tracked", value: threatCount },
-  ];
+  const successStory = await prisma.article.findFirst({
+    where: { type: "SUCCESS_STORY" },include:{image :true}
+  })
+  const news = await prisma.article.findMany({
+  where: { type: "NEWS" },
+  orderBy: { publishedAt: "desc" },
+  take: 3,
+});
+
 
   return (
     <main className="mx-auto max-w-5xl px-8 py-12">
       <section>
         <Hero/>
         
-        <Link
-          href="/species"
-          className="mt-6 inline-block rounded bg-green-700 px-5 py-2 font-medium text-white hover:bg-green-800"
-        >
-          Explore species
-        </Link>
+        
       </section>
 
-      <section className="mt-12 grid grid-cols-3 gap-4">
-        {stats.map((stat) => (
-          <div key={stat.label} className="rounded border border-gray-200 p-4">
-            <p className="text-3xl font-bold">{stat.value}</p>
-            <p className="text-sm text-gray-500">{stat.label}</p>
-          </div>
-        ))}
-      </section>
+      <section className="mt-12 grid gap-6 sm:grid-cols-3">
+        
+  {features.map((feature, index) => (
+    <Reveal key={feature.href} delay={index * 120}>
+      <FeatureCard {...feature} />
+    </Reveal>
+  ))}
+</section>
+<section className="mt-12">
+<h2 className="text-2xl">Latest News</h2>
+<div className="mt-6 grid sm:grid-cols-2 gap-5" >
+  <div className=" sm:border-r sm:pr-10 " >
+    <h3 className="text-xl font-semibold">Featured Success Story</h3>
+    <Link href={successStory?.sourceUrl || "#"} target="_blank" className="block rounded border border-moss p-4 hover:border-fern">
+    
+    <div className="relative mt-3 aspect-[16/9] overflow-hidden rounded">
+    {successStory?.image &&(
+  <CreditedImage
+    image = {successStory.image}
+    sizes="(min-width: 640px) 50vw, 100vw"
+    className="object-cover"
+  />)}
+</div>
+    <h3 className="font-semibold">{successStory?.title}</h3>
+    <p className="text-sm  text-ink/70"> {successStory?.sourceName}</p>
+    <p className="mt-2 text-sm">{successStory?.summary}</p>
+  </Link>  
+  </div>
+
+  <div> 
+    <h3 className="text-xl font-semibold">Other News</h3>
+    { news.map((article) => (
+    <Link
+              key={article.id}
+              href={article.sourceUrl || "#"}
+              target="_blank"
+              className=" block rounded border border-moss p-4 hover:border-fern "
+            >
+              <h3 className="font-semibold">{article.title}</h3>
+              <p className="text-sm capitalize text-ink/70">
+                {article.sourceName}
+              </p>
+              <p className="mt-2 text-sm">{article.summary}</p>
+            </Link>))}
+  </div>
+</div>
+</section>
 
       <section className="mt-12">
         <h2 className="text-2xl font-semibold">Most at risk</h2>
@@ -49,10 +105,10 @@ export default async function Home() {
             <Link
               key={species.id}
               href={`/species/${species.slug}`}
-              className="rounded border border-gray-200 p-4 hover:border-green-700"
+              className="rounded border border-moss p-4 hover:border-fern"
             >
               <h3 className="font-semibold">{species.commonName}</h3>
-              <p className="text-sm capitalize text-gray-500">
+              <p className="text-sm capitalize text-ink/70">
                 {species.status.replace(/_/g, " ").toLowerCase()}
               </p>
               <p className="mt-2 text-sm">{species.summary}</p>

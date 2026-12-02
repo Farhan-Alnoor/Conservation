@@ -43,12 +43,12 @@ export default async function OrganizationPage({
             Website
           </a>
           {org.donateUrl && (
-            <a href={org.donateUrl} className="text-green-700 underline" target="_blank" rel="noopener noreferrer">
+            <a href={org.donateUrl} className="text-fern underline" target="_blank" rel="noopener noreferrer">
               Donate
             </a>
           )}
           {org.volunteerUrl && (
-            <a href={org.volunteerUrl} className="text-green-700 underline" target="_blank" rel="noopener noreferrer">
+            <a href={org.volunteerUrl} className="text-fern underline" target="_blank" rel="noopener noreferrer">
               Volunteer
             </a>
           )}

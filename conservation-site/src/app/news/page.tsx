@@ -11,7 +11,7 @@ export default async function NewsPage() {
   return (
     <main className="mx-auto max-w-5xl px-8 py-12">
       <h1 className="text-3xl font-bold">News</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-ink/80">
         The latest from the world of wildlife conservation.
       </p>
       <ArticleList articles={articles} />

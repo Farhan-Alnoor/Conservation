@@ -1,29 +1,35 @@
 import Link from "next/link";
 
+const links = [
+  { href: "/species", label: "Species" },
+  { href: "/organizations", label: "Organizations" },
+  { href: "/threats", label: "Threats" },
+  { href: "/news", label: "News" },
+  { href: "/stories", label: "Success stories" },
+];
+
 export default function SiteHeader() {
   return (
-    <header className="border-b border-gray-200 bg-green-900 z-20 sticky top-0">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-8 py-4 ">  
-        <Link href="/" className="text-lg font-bold">
-          Wild Futures
+    <header className="bg-canopy text-white sticky top-0 z-20">
+      <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-8 py-4">
+        <Link
+          href="/"
+          className="font-display text-xl font-bold focus-visible:outline-white"
+        >
+          Animal Horizons
         </Link>
-        <div className="flex gap-6 text-sm">
-          <Link href="/species" className="hover:underline">
-            Species
-          </Link>
-          <Link href="/organizations" className="hover:underline">
-  Organizations
-</Link>
-<Link href="/threats" className="hover:underline">
-  Threats
-</Link>
-<Link href="/news" className="hover:underline">
-  News
-</Link>
-<Link href="/stories" className="hover:underline">
-  Success stories
-</Link>
-        </div>
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="text-white/80 hover:text-white focus-visible:outline-white"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
   );
