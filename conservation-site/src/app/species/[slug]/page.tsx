@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import PopulationChart from "@/components/PopulationChart";
+import CreditedImage from "@/components/CreditedImage";
 
 export default async function SpeciesDetailPage({
   params,
@@ -12,7 +13,7 @@ export default async function SpeciesDetailPage({
 
   const species = await prisma.species.findUnique({
     where: { slug },
-    include: { threats: true, organizations: true, populationRecords: {orderBy : {year : "asc"}} ,articles: { orderBy: { publishedAt: "desc" }, take: 3 },},
+    include: { threats: true, organizations: true,image :true, populationRecords: {orderBy : {year : "asc"}} ,articles: { orderBy: { publishedAt: "desc" }, take: 3 },},
   });
 
   if (!species) {
@@ -21,12 +22,21 @@ export default async function SpeciesDetailPage({
 
   return (
     <main className="p-8">
-      <h1 className="text-3xl font-bold">{species.commonName}</h1>
-      <p className="mt-1 text-sm italic text-ink/7">
-        {species.scientificName}
-      </p>
-      <p className="mt-4 font-medium">Status: {species.status}</p>
-      <p className="mt-4 max-w-prose">{species.summary}</p>
+     <div className="flex flex-col gap-6 md:flex-row md:items-start">
+  {species.image && (
+    <CreditedImage
+      image={species.image}
+      sizes="(min-width: 768px) 360px, 100vw"
+      className="w-full md:w-[360px] md:shrink-0"
+    />
+  )}
+  <div>
+    <h1 className="text-3xl font-bold">{species.commonName}</h1>
+    <p className="mt-1 text-sm italic text-ink/70">{species.scientificName}</p>
+    <p className="mt-4 font-medium">Status: {species.status}</p>
+    <p className="mt-4 max-w-prose">{species.summary}</p>
+  </div>
+</div>
       <section className="mt-8">
   <h2 className="text-xl font-semibold">Population</h2>
   {species.populationRecords.length === 0 ? (

@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import FeatureCard from "@/components/FeatureCard";
 import CreditedImage from "@/components/CreditedImage";
+import { get } from "http";
 const features = [
   {
     href: "/species",
@@ -25,21 +26,39 @@ const features = [
     imageSrc: "/images/threats.jpg",
   },
 ];
-export default async function Home() {
-  const atRisk = await prisma.species.findMany({
+
+async function getAtRisk(){
+  'use cache'
+  return prisma.species.findMany({
   where: { status: { in: ["CRITICALLY_ENDANGERED", "ENDANGERED"] } },
   orderBy: { createdAt: "desc" },
   take: 3,
-});
+}
+  )
+}
 
-  const successStory = await prisma.article.findFirst({
+async function getSuccessStory(){
+  'use cache'
+  return prisma.article.findFirst({
     where: { type: "SUCCESS_STORY" },include:{image :true}
   })
-  const news = await prisma.article.findMany({
+}
+
+async function getNews(){
+  'use cache'
+  return prisma.article.findMany({
   where: { type: "NEWS" },
   orderBy: { publishedAt: "desc" },
   take: 3,
 });
+}
+
+export default async function Home() {
+  const atRisk = await getAtRisk();
+  const successStory = await getSuccessStory();
+
+  const news = await getNews()
+  
 
 
   return (
