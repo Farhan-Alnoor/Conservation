@@ -2,6 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 
+
+async function getThreat(slug:string) {
+  'use cache'
+  return prisma.threat.findUnique({
+    where: { slug },
+    include: { species: true },
+  })
+}
+
 export default async function ThreatPage({
   params,
 }: {
@@ -9,10 +18,7 @@ export default async function ThreatPage({
 }) {
   const { slug } = await params;
 
-  const threat = await prisma.threat.findUnique({
-    where: { slug },
-    include: { species: true },
-  });
+  const threat = await getThreat(slug);
 
   if (!threat) {
     notFound();

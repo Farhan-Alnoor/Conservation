@@ -2,6 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 
+async function getArticle(slug :string) {
+  'use cache'
+  return prisma.article.findUnique({
+    where: { slug },
+    include: { species: true },
+  })
+}
+
 export default async function ArticlePage({
   params,
 }: {
@@ -9,10 +17,7 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
 
-  const article = await prisma.article.findUnique({
-    where: { slug },
-    include: { species: true },
-  });
+  const article = await getArticle(slug);
 
   if (!article) {
     notFound();

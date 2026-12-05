@@ -11,15 +11,12 @@ const statusOptions = [
   { value: "EXTINCT_IN_THE_WILD", label: "Extinct in the wild" },
 ] as const;
 
-export default async function SpeciesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string; status?: string }>;
-}) {
-  const { q, status } = await searchParams;
-  const selectedStatus = statusOptions.find((option) => option.value === status);
 
-  const speciesList = await prisma.species.findMany({
+
+async function getSpecies(q:string|undefined, status : string|undefined){
+  'use cache'
+  const selectedStatus = statusOptions.find((option) => option.value === status);
+  return prisma.species.findMany({
     where: {
       ...(q
         ? {
@@ -32,7 +29,18 @@ export default async function SpeciesPage({
       ...(selectedStatus ? { status: selectedStatus.value } : {}),
     },
     orderBy: { commonName: "asc" },
-  });
+  })
+}
+
+export default async function SpeciesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; status?: string }>;
+}) {
+  const { q, status } = await searchParams;
+  const selectedStatus = statusOptions.find((option) => option.value === status);
+
+  const speciesList = await getSpecies(q,status) ;
   return (
     <main className="p-8">
       <h1 className="text-3xl font-bold">Species</h1>

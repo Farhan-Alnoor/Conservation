@@ -1,11 +1,18 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
-export default async function OrganizationsPage() {
-  const organizations = await prisma.organization.findMany({
+
+async function getOrgs() {
+  'use cache'
+  return prisma.organization.findMany({
     orderBy: { name: "asc" },
     include: { _count: { select: { species: true } } },
-  });
+  })
+}
+
+
+export default async function OrganizationsPage() {
+  const organizations = await getOrgs();
 
   return (
     <main className="mx-auto max-w-5xl px-8 py-12">

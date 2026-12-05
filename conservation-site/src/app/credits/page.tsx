@@ -1,9 +1,16 @@
 import { prisma } from "@/lib/prisma";
 
-export default async function CreditsPage() {
-  const images = await prisma.image.findMany({
+
+async function getImages() {
+  'use cache'
+ return  prisma.image.findMany({
     orderBy: { creator: "asc" },
-  });
+  })
+}
+
+
+export default async function CreditsPage() {
+  const images = await  getImages();
 
   return (
     <main className="mx-auto max-w-3xl px-8 py-12">

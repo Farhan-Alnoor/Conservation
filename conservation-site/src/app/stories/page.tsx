@@ -1,12 +1,17 @@
 import ArticleList from "@/components/ArticleList";
 import { prisma } from "@/lib/prisma";
 
-export default async function StoriesPage() {
-  const articles = await prisma.article.findMany({
+async function getArticles() {
+  'use cache'
+  return prisma.article.findMany({
     where: { type: "SUCCESS_STORY" },
     orderBy: { publishedAt: "desc" },
     include: { species: { select: { slug: true, commonName: true } } },
-  });
+  })
+}
+
+export default async function StoriesPage() {
+  const articles = await getArticles();
 
   return (
     <main className="mx-auto max-w-5xl px-8 py-12">

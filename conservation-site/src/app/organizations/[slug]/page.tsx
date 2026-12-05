@@ -2,6 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 
+async function getOrg(slug :string) {
+  'use cache'
+  return prisma.organization.findUnique({
+    where: { slug },
+    include: { species: true },
+  })
+}
+
 export default async function OrganizationPage({
   params,
 }: {
@@ -9,10 +17,7 @@ export default async function OrganizationPage({
 }) {
   const { slug } = await params;
 
-  const org = await prisma.organization.findUnique({
-    where: { slug },
-    include: { species: true },
-  });
+  const org = await getOrg(slug) ;
 
   if (!org) {
     notFound();

@@ -7,7 +7,7 @@ import WorldMap from "@/components/WorldMap";
 
 
 async function getSpecies(slug: string) {
-  
+  'use cache'
   return prisma.species.findUnique({
     where: { slug },
     include: { threats: true, organizations: true,image :true, populationRecords: {orderBy : {year : "asc"}} ,articles: { orderBy: { publishedAt: "desc" }, take: 3 },},

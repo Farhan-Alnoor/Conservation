@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
-export default async function ThreatsPage() {
-  const threats = await prisma.threat.findMany({
+
+async function getThreats() {
+  'use cache'
+  return prisma.threat.findMany({
     orderBy: { name: "asc" },
     include: { _count: { select: { species: true } } },
-  });
+  })
+}
+
+export default async function ThreatsPage() {
+  const threats = await getThreats() ;
 
   return (
     <main className="mx-auto max-w-5xl px-8 py-12">
