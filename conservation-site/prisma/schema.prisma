@@ -33,6 +33,7 @@ model Species {
   scientificName String
   status ConservationStatus
   summary String
+  countries String[]
   threats       Threat[]
   organizations Organization[]
   populationRecords PopulationRecord[]

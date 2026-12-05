@@ -3,6 +3,17 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import PopulationChart from "@/components/PopulationChart";
 import CreditedImage from "@/components/CreditedImage";
+import WorldMap from "@/components/WorldMap";
+
+
+async function getSpecies(slug: string) {
+  
+  return prisma.species.findUnique({
+    where: { slug },
+    include: { threats: true, organizations: true,image :true, populationRecords: {orderBy : {year : "asc"}} ,articles: { orderBy: { publishedAt: "desc" }, take: 3 },},
+  })
+}
+
 
 export default async function SpeciesDetailPage({
   params,
@@ -11,17 +22,14 @@ export default async function SpeciesDetailPage({
 }) {
   const { slug } = await params;
 
-  const species = await prisma.species.findUnique({
-    where: { slug },
-    include: { threats: true, organizations: true,image :true, populationRecords: {orderBy : {year : "asc"}} ,articles: { orderBy: { publishedAt: "desc" }, take: 3 },},
-  });
-
+  const species = await getSpecies(slug);
   if (!species) {
     notFound();
   }
 
   return (
     <main className="p-8">
+      
      <div className="flex flex-col gap-6 md:flex-row md:items-start">
   {species.image && (
     <CreditedImage
@@ -37,7 +45,9 @@ export default async function SpeciesDetailPage({
     <p className="mt-4 max-w-prose">{species.summary}</p>
   </div>
 </div>
-      <section className="mt-8">
+<section className="mt-8">
+  <div className ="grid gap-8 md:grid-cols-2">
+  <div>
   <h2 className="text-xl font-semibold">Population</h2>
   {species.populationRecords.length === 0 ? (
     <p className="mt-2 text-ink/7">No population data yet.</p>
@@ -71,6 +81,11 @@ export default async function SpeciesDetailPage({
     </table>
     </>
   )}
+  </div>
+  <div>
+    <WorldMap countries={species.countries}></WorldMap>
+  </div>
+  </div>
 </section>
        <section className="mt-8">
         <h2 className="text-xl font-semibold">Threats</h2>
