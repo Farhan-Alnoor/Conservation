@@ -114,3 +114,26 @@ model Image {
   species    Species[]
   articles   Article[]
 }
+
+
+enum ChunkSourceType {
+  SPECIES
+  THREAT
+  ORGANIZATION
+  ARTICLE
+}
+
+model Chunk {
+  id          Int                      @id @default(autoincrement())
+  sourceType  ChunkSourceType
+  sourceId    Int
+  chunkIndex  Int
+  title       String
+  url         String
+  content     String
+  contentHash String
+  embedding   Unsupported("vector(768)")?
+  createdAt   DateTime                 @default(now())
+
+  @@unique([sourceType, sourceId, chunkIndex])
+}
